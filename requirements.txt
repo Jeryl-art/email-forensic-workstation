@@ -1,0 +1,7 @@
+streamlit
+dnspython
+requests
+pandas
+holehe
+httpx
+trio
