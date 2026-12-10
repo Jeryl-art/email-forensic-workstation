@@ -7,10 +7,11 @@ import subprocess
 import json
 from datetime import datetime, timezone
 from forensics_tab2 import render_tab2
+from case_correlator import render_tab3
 
 st.set_page_config(page_title="Email Forensic & OSINT Workstation", layout="wide")
 st.title("🔬 Expert Email OSINT & Forensic Workstation")
-st.caption("Deep-dive email reconnaissance, account discovery, .EML header tracing, spoofing detection, and IOC extraction.")
+st.caption("Deep-dive email reconnaissance, account discovery, .EML header tracing, spoofing detection, and legal preservation.")
 
 DISPOSABLE_DOMAINS = {
     "mailinator.com", "guerrillamail.com", "10minutemail.com", "tempmail.com",
@@ -20,9 +21,10 @@ DISPOSABLE_DOMAINS = {
 
 ROLE_PREFIXES = {"admin", "support", "info", "sales", "billing", "hr", "contact", "security", "noreply", "no-reply"}
 
-tab1, tab2 = st.tabs([
-    "🎯 1. Email Address OSINT & Account Discovery",
-    "📨 2. Deep .EML & Header Forensics (Spoofing & IP Trace)"
+tab1, tab2, tab3 = st.tabs([
+    "🎯 1. Email OSINT & Account Discovery",
+    "📨 2. Deep .EML & Header Forensics",
+    "⚖️ 3. Multi-Suspect Correlator & Legal Preservation"
 ])
 
 with tab1:
@@ -124,3 +126,6 @@ with tab1:
 
 with tab2:
     render_tab2()
+
+with tab3:
+    render_tab3()
