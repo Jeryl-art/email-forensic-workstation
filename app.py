@@ -5,7 +5,7 @@ import dns.resolver
 import re
 import email
 from email import policy
-from email.utils import parseaddr, parsedate_to_datetime
+from email.utils import parseaddr
 from datetime import datetime, timezone
 import pandas as pd
 import subprocess
@@ -65,7 +65,7 @@ with tab1:
             # --- 2. GRAVATAR & PUBLIC PROFILE ---
             st.markdown("### 2. Public Identity & Gravatar Profile Lookup")
             try:
-                grav_url = "/".join(["https:/", "https://gravatar.com", f"{md5_hash}.json"])
+                grav_url = "/".join(["https:/", "gravatar.com", f"{md5_hash}.json"])
                 g_resp = requests.get(grav_url, timeout=5)
                 if g_resp.status_code == 200:
                     entry = g_resp.json().get("entry", [{}])[0]
@@ -158,7 +158,7 @@ with tab1:
 # ==============================================================================
 with tab2:
     st.subheader("Deep Email Header Forensics, Spoofing Audit & IOC Extraction")
-    st.write("Upload an `.eml` email file or paste raw email headers (e.g., Gmail → More → *Show original* → *Copy to clipboard*).")
+    st.write("Upload an `.eml` email file or paste raw email headers (e.g., Gmail -> More -> *Show original* -> *Copy to clipboard*).")
 
     eml_file = st.file_uploader("Upload .EML Email File", type=["eml", "txt"])
     raw_headers_input = st.text_area("Or Paste Raw Email Headers / Full Source Here:", height=200, placeholder="Received: from https://example.com ...")
