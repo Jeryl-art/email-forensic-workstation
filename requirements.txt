@@ -5,3 +5,4 @@ pandas
 holehe
 httpx
 trio
+pypdf
